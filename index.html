@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Prototype Admin – Cara Kerja</title>
+<meta name="claude:search" content="Prototype website admin bergaya sketsa tangan hitam putih. Klien bisa mencoba mengedit galeri, link sosial media (TikTok, Instagram, WhatsApp) dan menu produk, lalu melihat hasilnya langsung di halaman Home. Mirip wireframe coret-coretan untuk demo sistem CMS sederhana.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--soft:#eee;--hl:#ddd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171717;--ink:#f2f2f2;--soft:#262626;--hl:#333}}
+:root[data-theme="dark"]{--bg:#171717;--ink:#f2f2f2;--soft:#262626;--hl:#333}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:19px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.wob{border:3px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+header,footer,section{padding:14px 18px}
+header{display:flex;justify-content:space-between;border-bottom:4px solid var(--ink);border-radius:0 0 40% 3% / 0 0 8px 3px}
+header a{font-family:Caveat,cursive;font-size:34px;color:var(--ink);text-decoration:none;font-weight:600}
+section{border-bottom:4px solid var(--ink)}
+main{flex:1}
+footer{font-family:Caveat,cursive;font-size:44px;text-align:center;letter-spacing:4px;border-top:4px solid var(--ink)}
+h1{font-family:Caveat,cursive;font-size:46px;margin:6px 0;line-height:1}
+h2{font-family:Caveat,cursive;font-size:36px;margin:4px 0 10px}
+.hero{display:flex;gap:14px;align-items:center}
+.face{width:90px;height:100px;flex:none;background:repeating-linear-gradient(135deg,#888 0 3px,#bbb 3px 6px);border:3px solid var(--ink);border-radius:50% 45% 55% 50%}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.card{padding:8px;margin-bottom:10px;background:var(--bg)}
+.card img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:3px solid var(--ink);background:repeating-linear-gradient(135deg,var(--hl) 0 4px,transparent 4px 9px)}
+.card p{margin:6px 0 0;font-size:17px}
+.btn{font:inherit;color:var(--ink);background:var(--bg);cursor:pointer;padding:7px 16px;text-decoration:none;display:inline-block;border:3px solid var(--ink);border-radius:50% 45% 50% 45%/60% 50% 60% 50%}
+.btn:active{background:var(--hl)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.menu a{display:block;font-family:Caveat,cursive;font-size:36px;color:var(--ink);text-decoration:none;margin:4px 0}
+.menu a:before{content:"✎ "}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:3px solid var(--ink);border-radius:12px 4px 14px 4px;padding:7px;margin:5px 0}
+.tut{padding:12px;margin-top:12px;background:var(--soft);display:none}
+.tut.on{display:block}
+.tut li{margin:5px 0}
+.item{display:flex;gap:10px;align-items:center;margin:8px 0;padding:6px}
+.item img,.item .ph{width:64px;height:48px;flex:none;border:2px solid var(--ink);aspect-ratio:auto}
+.item span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.hint{font-size:16px;opacity:.7}
+input[type=file]{display:none}
+.up{display:inline-flex;align-items:center;gap:8px;font-size:22px;margin:6px 0;border-style:dashed;max-width:100%}
+.up svg{width:28px;height:28px;flex:none}
+.up span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tgs{display:flex;gap:6px;align-items:center}
+.tg{width:32px;height:32px;padding:4px;display:grid;place-items:center;border-radius:50%}
+.tg svg{width:20px;height:20px}
+.tg.on{background:var(--ink);color:var(--bg)}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="tgs"><button class="btn tg" id="ts" aria-label="Mode terang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button><button class="btn tg" id="tm" aria-label="Mode gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><a href="#home" style="margin-left:6px">Home</a></div><a href="#admin">admin</a></header>
+<main id="view"></main>
+<footer>FOOTER</footer>
+</div>
+<div class="toast" id="toast">Tersimpan ✓</div>
+<script>
+const KEY='proto-admin-v1';
+const ICON='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l26-1 1 22-27 2z"/><circle cx="11" cy="12" r="2.5"/><path d="M4 25l8-8 5 5 4-4 8 7"/></svg>';
+const def={
+ gallery:[],
+ products:[{name:'Produk Contoh',desc:'Ini deskripsi produk. Klien bisa ganti lewat menu admin.',img:''}],
+ links:{tiktok:'https://tiktok.com/',instagram:'https://instagram.com/',whatsapp:'https://wa.me/'}
+};
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||def}catch(e){db=def}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+ const t=document.getElementById('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=src=>src?`<img src="${esc(src)}" alt="">`:`<div class="ph"></div>`;
+function readImg(file,cb){
+ const r=new FileReader();
+ r.onload=()=>{const i=new Image();i.onload=()=>{const m=520,k=Math.min(1,m/i.width),c=document.createElement('canvas');
+  c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};i.src=r.result};
+ r.readAsDataURL(file)}
+
+function home(){
+ const g=db.gallery.length?db.gallery.map(s=>`<div class="card wob">${img(s)}</div>`).join(''):`<div class="card wob"><div class="ph"></div><p>(galeri kosong)</p></div>`;
+ const p=db.products.length?db.products.map(x=>`<div class="card wob">${img(x.img)}<p><b>${esc(x.name)}</b><br>${esc(x.desc)}</p></div>`).join(''):`<div class="card wob"><div class="ph"></div><p>(belum ada produk)</p></div>`;
+ const L=db.links;
+ return `<section><div class="hero"><div><h1>Cara kerja admin ?</h1><span class="hint">contoh + tutorial ✈</span></div></div>
+ <div class="row"><button class="btn" onclick="document.getElementById('tut').classList.toggle('on')">Lihat tutorial</button><a class="btn" href="#admin">Coba admin →</a></div>
+ <div class="tut wob" id="tut"><b>3 langkah gampang:</b><ol>
+ <li>Klik <b>admin</b> di pojok kanan atas.</li>
+ <li>Pilih yang mau diedit: <b>Galeri</b>, <b>Link</b>, atau <b>Menu</b>.</li>
+ <li>Simpan, lalu klik <b>Home</b>. Perubahan langsung muncul di sini.</li></ol></div></section>
+ <section><div class="cols"><div><h2>Galeri</h2>${g}</div><div><h2>Produk</h2>${p}</div></div></section>
+ <section><div class="row" style="justify-content:space-around">
+ <a class="btn" target="_blank" rel="noopener" href="${esc(L.tiktok)}">tiktok</a>
+ <a class="btn" target="_blank" rel="noopener" href="${esc(L.instagram)}">instagram</a>
+ <a class="btn" target="_blank" rel="noopener" href="${esc(L.whatsapp)}">WhatsApp</a></div></section>`}
+
+function admin(){
+ return `<section><h1>Lagi di<br><span style="font-size:60px;font-family:inherit;letter-spacing:3px">ADMIN</span></h1></section>
+ <section><div style="font-size:22px">Pilih yang mau kamu edit</div>
+ <div class="menu" style="margin-top:12px"><a href="#galeri">Galeri</a><a href="#link">Link</a><a href="#menu">Menu</a></div>
+ <div class="row"><a class="btn" href="#home">Lihat hasil</a></div><p class="hint">Ini mode demo: data tersimpan di browser ini saja.</p></section>`}
+
+function back(){return `<div class="row"><a class="btn" href="#admin">← balik</a><a class="btn" href="#home">Lihat hasil</a></div>`}
+
+function galeri(){
+ return `<section><h1>Edit Galeri</h1>${back()}
+ <label class="btn up" for="gf">${ICON}<span>Tambah gambar</span></label><input type="file" accept="image/*" id="gf">
+ <div id="gl">${db.gallery.map((s,i)=>`<div class="item wob">${img(s)}<span>Foto ${i+1}</span><button class="btn" onclick="delG(${i})">hapus</button></div>`).join('')||'<p class="hint">Belum ada foto.</p>'}</div></section>`}
+function menu(){
+ return `<section><h1>Edit Menu / Produk</h1>${back()}
+ <div class="wob" style="padding:10px;margin:12px 0"><b>+ Produk baru</b>
+ <input id="pn" placeholder="Nama produk"><textarea id="pd" rows="2" placeholder="Deskripsi"></textarea>
+ <br><label class="btn up" for="pf">${ICON}<span id="pl">Tambah gambar</span></label><input type="file" accept="image/*" id="pf"><br><button class="btn" id="pa">Simpan produk</button></div>
+ ${db.products.map((x,i)=>`<div class="item wob">${img(x.img)}<span><b>${esc(x.name)}</b></span><button class="btn" onclick="delP(${i})">hapus</button></div>`).join('')}</section>`}
+function link(){
+ const L=db.links;
+ return `<section><h1>Edit Link</h1>${back()}
+ <label>TikTok</label><input id="l1" value="${esc(L.tiktok)}">
+ <label>Instagram</label><input id="l2" value="${esc(L.instagram)}">
+ <label>WhatsApp</label><input id="l3" value="${esc(L.whatsapp)}">
+ <div class="row"><button class="btn" id="ls">Simpan</button></div></section>`}
+
+function delG(i){db.gallery.splice(i,1);save();render()}
+function delP(i){db.products.splice(i,1);save();render()}
+
+function render(){
+ const h=(location.hash||'#home').slice(1);
+ const pages={home,admin,galeri,menu,link};
+ $('#view').innerHTML=(pages[h]||home)();
+ window.scrollTo(0,0);
+ if(h==='galeri')$('#gf').onchange=e=>{const f=e.target.files[0];if(f)readImg(f,d=>{db.gallery.push(d);save();render()})};
+ if(h==='menu'){$('#pf').onchange=e=>{const f=e.target.files[0];$('#pl').textContent=f?f.name:'Tambah gambar'};
+  $('#pa').onclick=()=>{
+  const n=$('#pn').value.trim();if(!n)return;
+  const add=im=>{db.products.push({name:n,desc:$('#pd').value.trim(),img:im});save();render()};
+  const f=$('#pf').files[0];f?readImg(f,add):add('')}}
+ if(h==='link')$('#ls').onclick=()=>{db.links={tiktok:$('#l1').value,instagram:$('#l2').value,whatsapp:$('#l3').value};save()};
+}
+function setTheme(t,s){document.documentElement.setAttribute('data-theme',t);if(s){try{localStorage.setItem('proto-theme',t)}catch(e){}}
+ document.getElementById('ts').classList.toggle('on',t==='light');document.getElementById('tm').classList.toggle('on',t==='dark')}
+let st=null;try{st=localStorage.getItem('proto-theme')}catch(e){}
+setTheme(st||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
+document.getElementById('ts').onclick=()=>setTheme('light',true);
+document.getElementById('tm').onclick=()=>setTheme('dark',true);
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
